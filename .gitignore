@@ -221,3 +221,28 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+uploads/
+extracted/
+decompiled/
+temp/
+tmp/
+*_out/
+reports/
+outputs/
+*.report.json
+*.report.html
+*.apk
+*.aab
+*.dex
+*.jar
+!demo-apks/*.apk
+!demo-apks/*.aab
+.gradle/
+local.properties
+*.iml
+captures/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

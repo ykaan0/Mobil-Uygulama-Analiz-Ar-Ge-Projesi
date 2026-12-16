@@ -1,0 +1,44 @@
+rules:
+  - id: "SEC-008"
+    name: "WebView Dosya Erişiminin Açık Olması"
+    target: "code"
+    pattern: '\b(?:setAllowFileAccess\s*\(\s*true\s*\)|allowFileAccess\s*=\s*true\b)'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-PLATFORM-2"
+    cwe: "CWE-73"
+    description: "WebView içerisinde yerel dosyalara erişimi etkinleştiren potansiyel riskli yapılandırma tespit edildi. Yüklenen içeriklerin güvenilirliği incelenmelidir."
+    remediation: "Gerekli değilse setAllowFileAccess(false) kullanın. Güvenilmeyen içeriklerin yerel dosyalara erişimini engelleyin ve WebViewAssetLoader mekanizmasını tercih edin."
+
+  - id: "SEC-022"
+    name: "WebView JavaScript Erişiminin Etkin Olması"
+    target: "code"
+    pattern: '\b(?:setJavaScriptEnabled\s*\(\s*true\s*\)|javaScriptEnabled\s*=\s*true\b)'
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-PLATFORM-2"
+    cwe: "CWE-749"
+    description: "WebView içerisinde JavaScript çalıştırılmasına izin veren yapılandırma tespit edildi. Bu ayar tek başına güvenlik açığı değildir."
+    remediation: "JavaScript gerekli değilse devre dışı bırakın. Yalnızca güvenilir ve doğrulanmış içerikleri yükleyin."
+
+  - id: "SEC-023"
+    name: "JavaScript Arayüzünün Kullanılması"
+    target: "code"
+    pattern: '\baddJavascriptInterface\s*\('
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-PLATFORM-2"
+    cwe: "CWE-749"
+    description: "JavaScript ile Android uygulama kodu arasında iletişim sağlayan arayüz tespit edildi. Arayüz üzerinden erişilebilen metotlar ve yüklenen içeriklerin güvenilirliği incelenmelidir."
+    remediation: "Gereksiz JavaScript arayüzlerini kaldırın. Erişilebilir metotları sınırlandırın ve güvenilmeyen web içeriklerine yerel uygulama fonksiyonlarını açmayın."
+
+  - id: "SEC-024"
+    name: "Dosya URL Adreslerinden Evrensel Erişim"
+    target: "code"
+    pattern: '\b(?:setAllowUniversalAccessFromFileURLs\s*\(\s*true\s*\)|allowUniversalAccessFromFileURLs\s*=\s*true\b)'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-PLATFORM-2"
+    cwe: "CWE-346"
+    description: "Dosya URL adreslerinden farklı kaynaklara erişime izin veren potansiyel riskli WebView yapılandırması tespit edildi."
+    remediation: "Evrensel dosya URL erişimini devre dışı bırakın. Kullanımdan kaldırılmış bu ayar yerine güvenli WebViewAssetLoader mekanizmasını tercih edin."

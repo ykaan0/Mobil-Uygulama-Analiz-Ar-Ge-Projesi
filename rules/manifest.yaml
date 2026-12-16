@@ -1,0 +1,55 @@
+rules:
+  - id: "SEC-005"
+    name: "Debug Modunun Açık Olması"
+    target: "manifest"
+    pattern: 'android:debuggable\s*=\s*["'']true["'']'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-RESILIENCE-4"
+    cwe: "CWE-489"
+    description: "Uygulamanın debug modu açık olarak yapılandırılmış. Üretim sürümünde güvenlik riski oluşturabilir."
+    remediation: "Üretim sürümünde android:debuggable özelliğini false olarak ayarlayın."
+
+  - id: "SEC-006"
+    name: "Potansiyel Güvensiz Yedekleme"
+    target: "manifest"
+    pattern: 'android:allowBackup\s*=\s*["'']true["'']'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-STORAGE-2"
+    cwe: "CWE-530"
+    description: "Uygulama verilerinin yedeklenmesine izin verilmiş. Hassas verilerin yedekleme kapsamı incelenmelidir."
+    remediation: "Hassas verileri yedekleme kapsamından çıkarın veya gerekmiyorsa yedeklemeyi devre dışı bırakın."
+
+  - id: "SEC-013"
+    name: "Potansiyel Korumasız Activity"
+    target: "manifest"
+    pattern: '<activity\b(?![^>]*\bandroid:permission\s*=)[^>]*\bandroid:exported\s*=\s*["'']true["'']'
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-PLATFORM-1"
+    cwe: "CWE-926"
+    description: "Bileşen düzeyinde açıkça izin tanımlanmamış, dışarıya açık bir Activity tespit edildi. Yetkilendirme kontrolleri incelenmelidir."
+    remediation: "Harici erişim gerekmiyorsa exported değerini false yapın. Gerekiyorsa uygun izin ve yetkilendirme kontrolleri uygulayın."
+
+  - id: "SEC-014"
+    name: "Potansiyel Korumasız Service"
+    target: "manifest"
+    pattern: '<service\b(?![^>]*\bandroid:permission\s*=)[^>]*\bandroid:exported\s*=\s*["'']true["'']'
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-PLATFORM-1"
+    cwe: "CWE-926"
+    description: "Bileşen düzeyinde açıkça izin tanımlanmamış, dışarıya açık bir Service tespit edildi."
+    remediation: "Gereksiz harici erişimi kapatın ve gerekli servisleri uygun izin ve yetkilendirme kontrolleriyle koruyun."
+
+  - id: "SEC-015"
+    name: "Potansiyel Korumasız Broadcast Receiver"
+    target: "manifest"
+    pattern: '<receiver\b(?![^>]*\bandroid:permission\s*=)[^>]*\bandroid:exported\s*=\s*["'']true["'']'
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-PLATFORM-1"
+    cwe: "CWE-926"
+    description: "Bileşen düzeyinde açıkça izin tanımlanmamış, dışarıya açık bir Broadcast Receiver tespit edildi."
+    remediation: "Gereksiz harici erişimi kapatın, gelen Intent verilerini doğrulayın ve uygun izin kontrolleri uygulayın."

@@ -1,0 +1,44 @@
+rules:
+  - id: "SEC-010"
+    name: "Potansiyel Güvensiz SharedPreferences Kullanımı"
+    target: "code"
+    pattern: '\b(?:getSharedPreferences|getDefaultSharedPreferences|getPreferences)\s*\('
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-STORAGE-1"
+    cwe: "CWE-312"
+    description: "SharedPreferences kullanımı tespit edildi. Hassas verilerin açık metin olarak saklanıp saklanmadığı incelenmelidir. Bu kullanım tek başına güvenlik açığı değildir."
+    remediation: "Hassas verileri açık metin olarak saklamayın. Gerektiğinde Android Keystore ile korunan anahtarlar kullanarak verileri şifreleyin."
+
+  - id: "SEC-028"
+    name: "Herkes Tarafından Okunabilir Dosyalar"
+    target: "code"
+    pattern: '\bMODE_WORLD_READABLE\b'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-STORAGE-1"
+    cwe: "CWE-732"
+    description: "Eski Android sürümlerinde diğer uygulamaların dosyaları okuyabilmesine izin veren ve kullanımdan kaldırılmış dosya modu tespit edildi. Android sürümü ve kullanım bağlamı incelenmelidir."
+    remediation: "MODE_WORLD_READABLE yerine MODE_PRIVATE kullanın. Dosya paylaşımı gerektiğinde sınırlı erişim izinleriyle FileProvider mekanizmasını tercih edin."
+
+  - id: "SEC-029"
+    name: "Herkes Tarafından Yazılabilir Dosyalar"
+    target: "code"
+    pattern: '\bMODE_WORLD_WRITEABLE\b'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-STORAGE-1"
+    cwe: "CWE-732"
+    description: "Eski Android sürümlerinde diğer uygulamaların dosyaları değiştirebilmesine izin veren ve kullanımdan kaldırılmış dosya modu tespit edildi. Veri bütünlüğü açısından kullanım bağlamı incelenmelidir."
+    remediation: "MODE_WORLD_WRITEABLE yerine MODE_PRIVATE kullanın. Dosya yazma izinlerini sınırlandırın ve veri bütünlüğünü koruyun."
+
+  - id: "SEC-030"
+    name: "Potansiyel Güvensiz Harici Depolama"
+    target: "code"
+    pattern: '\bEnvironment\s*\.\s*(?:getExternalStorageDirectory|getExternalStoragePublicDirectory)\s*\('
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-STORAGE-1"
+    cwe: "CWE-922"
+    description: "Eski harici depolama API kullanımı tespit edildi. Hassas verilerin saklanma biçimi, Android sürümü ve erişim koşulları incelenmelidir."
+    remediation: "Hassas verileri uygulamaya özel dahili depolamada saklayın. Paylaşılan dosyalar için Scoped Storage, MediaStore veya Storage Access Framework mekanizmalarını tercih edin."

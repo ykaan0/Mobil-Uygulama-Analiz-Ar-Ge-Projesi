@@ -1,0 +1,8 @@
+# 1. Ekip — Kişi B Modülleri için Bağımlılıklar
+# Not: Kişi B'nin yazdığı unpacker, axml_decoder, manifest_analyzer ve cli modülleri
+# yalnızca Python standart kütüphanesini kullanır; ekstra paket kurmadan hemen çalışır!
+#
+# İleride Kişi A (Ana Program & Kural Tarama Motoru) ile birleştirirken aşağıdakiler eklenebilir:
+# pyyaml>=6.0
+# fastapi>=0.110.0
+# uvicorn>=0.29.0

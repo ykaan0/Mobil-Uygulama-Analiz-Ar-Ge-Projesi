@@ -1,0 +1,44 @@
+rules:
+  - id: "SEC-009"
+    name: "Zayıf Hash Algoritmaları"
+    target: "code"
+    pattern: '(?i)\bMessageDigest\s*\.\s*getInstance\s*\(\s*["''](?:MD2|MD4|MD5|SHA-?1|SHA)["'']'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-CRYPTO-1"
+    cwe: "CWE-328"
+    description: "Güncelliğini yitirmiş veya kriptografik açıdan zayıf hash algoritması tespit edildi. Algoritmanın kullanım amacı incelenmelidir."
+    remediation: "Güvenlik amaçlı hash işlemlerinde SHA-256 veya SHA-512 kullanın. Parola saklama işlemlerinde Argon2id, scrypt veya uygun yapılandırılmış PBKDF2 tercih edin."
+
+  - id: "SEC-025"
+    name: "Zayıf Şifreleme Algoritmaları"
+    target: "code"
+    pattern: '(?i)\bCipher\s*\.\s*getInstance\s*\(\s*["''](?:DES|DESede|TripleDES|3DES|RC2|RC4|ARCFOUR)(?:/[^"'']*)?["'']'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-CRYPTO-1"
+    cwe: "CWE-327"
+    description: "Güncelliğini yitirmiş veya kriptografik açıdan güvensiz şifreleme algoritması tespit edildi."
+    remediation: "Güncel ve güvenli şifreleme algoritmaları kullanın. Benzersiz nonce değerleriyle AES-GCM gibi kimlik doğrulamalı şifreleme yöntemlerini tercih edin."
+
+  - id: "SEC-026"
+    name: "Potansiyel Güvensiz ECB Şifreleme Modu"
+    target: "code"
+    pattern: '(?i)\bCipher\s*\.\s*getInstance\s*\(\s*["''](?:AES|(?:AES(?:_128|_192|_256)?|DES|DESede|3DES|Blowfish|RC2)/ECB(?:/[^"'']+)?)["'']'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-CRYPTO-1"
+    cwe: "CWE-327"
+    description: "ECB şifreleme modu veya şifreleme modu açıkça belirtilmemiş AES kullanımı tespit edildi. Varsayılan sağlayıcı davranışı incelenmelidir."
+    remediation: "Şifreleme modunu açıkça belirtin. ECB yerine AES/GCM/NoPadding gibi kimlik doğrulamalı şifreleme yöntemlerini kullanın."
+
+  - id: "SEC-027"
+    name: "Potansiyel Güvensiz Rastgele Sayı Üretimi"
+    target: "code"
+    pattern: '\b(?:new\s+(?:java\.util\.)?Random\s*\(|Math\s*\.\s*random\s*\(|(?:java\.util\.concurrent\.)?ThreadLocalRandom\s*\.\s*current\s*\(|kotlin\.random\.Random\b|Random\s*\.\s*(?:Default|nextInt|nextLong|nextBytes|nextDouble)\b)'
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-CRYPTO-1"
+    cwe: "CWE-338"
+    description: "Kriptografik güvenlik sağlamayan potansiyel rastgele sayı üreticisi tespit edildi. Kullanım amacı incelenmelidir."
+    remediation: "Token, anahtar ve diğer güvenlik amaçlı rastgele değerlerin üretiminde SecureRandom kullanın."

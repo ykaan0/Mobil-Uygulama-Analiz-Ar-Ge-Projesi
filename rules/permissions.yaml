@@ -1,0 +1,33 @@
+rules:
+  - id: "SEC-007"
+    name: "Hassas Kişisel Veri Erişim İzinleri"
+    target: "manifest"
+    pattern: '<uses-permission(?:-sdk-(?:23|m))?\s+[^>]*\bandroid:name\s*=\s*["'']android\.permission\.(?:READ_CONTACTS|WRITE_CONTACTS|RECORD_AUDIO|CAMERA|ACCESS_COARSE_LOCATION|ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION)["'']'
+    severity: "DÜŞÜK"
+    score_penalty: 5
+    owasp: "MASVS-PRIVACY-1"
+    cwe: "CWE-250"
+    description: "Kişisel verilere veya hassas cihaz özelliklerine erişim sağlayan izinler tespit edildi. İzinlerin uygulama işlevleri için gerekli olup olmadığı incelenmelidir."
+    remediation: "En az ayrıcalık ilkesini uygulayın. Gereksiz izinleri kaldırın ve kişisel veri erişimini sınırlandırın."
+
+  - id: "SEC-020"
+    name: "SMS ve Arama Geçmişi Erişim İzinleri"
+    target: "manifest"
+    pattern: '<uses-permission(?:-sdk-(?:23|m))?\s+[^>]*\bandroid:name\s*=\s*["'']android\.permission\.(?:READ_SMS|SEND_SMS|RECEIVE_SMS|RECEIVE_MMS|RECEIVE_WAP_PUSH|READ_CALL_LOG|WRITE_CALL_LOG)["'']'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-PRIVACY-1"
+    cwe: "CWE-250"
+    description: "SMS mesajlarına veya arama geçmişine erişim sağlayabilecek izinler tespit edildi. Bu izinlerin gerekliliği ve kullanım amacı doğrulanmalıdır."
+    remediation: "Gereksiz SMS ve arama geçmişi izinlerini kaldırın. Erişimi temel uygulama işlevleriyle sınırlandırın."
+
+  - id: "SEC-021"
+    name: "Geniş Yetki Sağlayan Uygulama İzinleri"
+    target: "manifest"
+    pattern: '<uses-permission(?:-sdk-(?:23|m))?\s+[^>]*\bandroid:name\s*=\s*["'']android\.permission\.(?:SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|MANAGE_EXTERNAL_STORAGE|WRITE_SETTINGS|QUERY_ALL_PACKAGES)["'']'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-PRIVACY-1"
+    cwe: "CWE-250"
+    description: "Genişletilmiş cihaz veya uygulama erişimi sağlayabilecek izinler tespit edildi. İzinlerin bulunması tek başına güvenlik açığı değildir."
+    remediation: "İzinlerin gerekliliğini değerlendirin. Daha sınırlı erişim sağlayan alternatifleri tercih edin ve en az ayrıcalık ilkesini uygulayın."

@@ -1,0 +1,55 @@
+rules:
+  - id: "SEC-004"
+    name: "Potansiyel Güvensiz HTTP Bağlantısı"
+    target: "all"
+    pattern: '(?i)\bhttp://(?!(?:schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap\.org)(?=[/:\s"''<>]|$))[a-z0-9][a-z0-9.-]*(?::[0-9]+)?'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-NETWORK-1"
+    cwe: "CWE-319"
+    description: "Şifrelenmemiş HTTP bağlantısına ait potansiyel adres tespit edildi. Adresin aktif ağ iletişiminde kullanılıp kullanılmadığı incelenmelidir."
+    remediation: "HTTP yerine HTTPS kullanın ve TLS sertifika doğrulamasını etkin tutun."
+
+  - id: "SEC-016"
+    name: "Şifrelenmemiş Ağ Trafiğine İzin Verilmesi"
+    target: "all"
+    pattern: '(?:android:usesCleartextTraffic|cleartextTrafficPermitted)\s*=\s*["'']true["'']'
+    severity: "ORTA"
+    score_penalty: 10
+    owasp: "MASVS-NETWORK-1"
+    cwe: "CWE-319"
+    description: "Uygulama yapılandırmasında şifrelenmemiş ağ trafiğine izin veren bir ayar tespit edildi."
+    remediation: "Cleartext trafiğini devre dışı bırakın ve güvenli HTTPS bağlantıları kullanın. Network Security Config ayarlarını kontrol edin."
+
+  - id: "SEC-017"
+    name: "Güvensiz HostnameVerifier"
+    target: "code"
+    pattern: '(?s)\b(?:HostnameVerifier\s*\{[^}]*\btrue\s*\}|boolean\s+verify\s*\([^)]*\)\s*\{\s*return\s+true\s*;|hostnameVerifier\s*\(\s*\([^)]*\)\s*->\s*true\s*\))'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-NETWORK-1"
+    cwe: "CWE-297"
+    description: "Sunucu alan adı doğrulamasını koşulsuz kabul eden potansiyel kod tespit edildi."
+    remediation: "Varsayılan hostname doğrulamasını kullanın ve sunucu kimliğini doğrulayın."
+
+  - id: "SEC-018"
+    name: "Güvensiz Sertifika Doğrulaması"
+    target: "code"
+    pattern: '(?s)\bcheckServerTrusted\s*\([^)]*\)\s*(?:throws\s+[\w.,\s]+)?\s*\{\s*(?:(?://[^\r\n]*|/\*.*?\*/)\s*)*\}'
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-NETWORK-1"
+    cwe: "CWE-295"
+    description: "Sunucu sertifikasını doğrulamayan boş veya yalnızca yorum içeren potansiyel TrustManager metodu tespit edildi."
+    remediation: "Güvenilir sertifika zinciri doğrulaması uygulayın ve varsayılan TrustManager mekanizmasını kullanın."
+
+  - id: "SEC-019"
+    name: "WebView SSL Hatalarının Yok Sayılması"
+    target: "code"
+    pattern: '(?s)\bonReceivedSslError\s*\([^)]*\)\s*\{[^}]*\bhandler\s*\.\s*proceed\s*\('
+    severity: "YÜKSEK"
+    score_penalty: 15
+    owasp: "MASVS-NETWORK-1"
+    cwe: "CWE-295"
+    description: "WebView içerisinde SSL sertifika hatalarının yok sayılmasına neden olabilecek kod tespit edildi."
+    remediation: "SSL hatalarında bağlantıyı iptal edin ve geçersiz sertifikaları kabul etmeyin."

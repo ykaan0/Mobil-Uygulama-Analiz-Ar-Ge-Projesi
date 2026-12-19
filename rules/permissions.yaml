@@ -1,6 +1,7 @@
 rules:
   - id: "SEC-007"
     name: "Hassas Kişisel Veri Erişim İzinleri"
+    category: "İzin Kontrolü"
     target: "manifest"
     pattern: '<uses-permission(?:-sdk-(?:23|m))?\s+[^>]*\bandroid:name\s*=\s*["'']android\.permission\.(?:READ_CONTACTS|WRITE_CONTACTS|RECORD_AUDIO|CAMERA|ACCESS_COARSE_LOCATION|ACCESS_FINE_LOCATION|ACCESS_BACKGROUND_LOCATION)["'']'
     severity: "DÜŞÜK"
@@ -12,6 +13,7 @@ rules:
 
   - id: "SEC-020"
     name: "SMS ve Arama Geçmişi Erişim İzinleri"
+    category: "İzin Kontrolü"
     target: "manifest"
     pattern: '<uses-permission(?:-sdk-(?:23|m))?\s+[^>]*\bandroid:name\s*=\s*["'']android\.permission\.(?:READ_SMS|SEND_SMS|RECEIVE_SMS|RECEIVE_MMS|RECEIVE_WAP_PUSH|READ_CALL_LOG|WRITE_CALL_LOG)["'']'
     severity: "ORTA"
@@ -23,6 +25,7 @@ rules:
 
   - id: "SEC-021"
     name: "Geniş Yetki Sağlayan Uygulama İzinleri"
+    category: "İzin Kontrolü"
     target: "manifest"
     pattern: '<uses-permission(?:-sdk-(?:23|m))?\s+[^>]*\bandroid:name\s*=\s*["'']android\.permission\.(?:SYSTEM_ALERT_WINDOW|REQUEST_INSTALL_PACKAGES|MANAGE_EXTERNAL_STORAGE|WRITE_SETTINGS|QUERY_ALL_PACKAGES)["'']'
     severity: "ORTA"

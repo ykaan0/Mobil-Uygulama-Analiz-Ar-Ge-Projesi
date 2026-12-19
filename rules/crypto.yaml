@@ -1,6 +1,7 @@
 rules:
   - id: "SEC-009"
     name: "Zayıf Hash Algoritmaları"
+    category: "Kriptografi"
     target: "code"
     pattern: '(?i)\bMessageDigest\s*\.\s*getInstance\s*\(\s*["''](?:MD2|MD4|MD5|SHA-?1|SHA)["'']'
     severity: "ORTA"
@@ -12,6 +13,7 @@ rules:
 
   - id: "SEC-025"
     name: "Zayıf Şifreleme Algoritmaları"
+    category: "Kriptografi"
     target: "code"
     pattern: '(?i)\bCipher\s*\.\s*getInstance\s*\(\s*["''](?:DES|DESede|TripleDES|3DES|RC2|RC4|ARCFOUR)(?:/[^"'']*)?["'']'
     severity: "YÜKSEK"
@@ -23,6 +25,7 @@ rules:
 
   - id: "SEC-026"
     name: "Potansiyel Güvensiz ECB Şifreleme Modu"
+    category: "Kriptografi"
     target: "code"
     pattern: '(?i)\bCipher\s*\.\s*getInstance\s*\(\s*["''](?:AES|(?:AES(?:_128|_192|_256)?|DES|DESede|3DES|Blowfish|RC2)/ECB(?:/[^"'']+)?)["'']'
     severity: "YÜKSEK"
@@ -34,6 +37,7 @@ rules:
 
   - id: "SEC-027"
     name: "Potansiyel Güvensiz Rastgele Sayı Üretimi"
+    category: "Kriptografi"
     target: "code"
     pattern: '\b(?:new\s+(?:java\.util\.)?Random\s*\(|Math\s*\.\s*random\s*\(|(?:java\.util\.concurrent\.)?ThreadLocalRandom\s*\.\s*current\s*\(|kotlin\.random\.Random\b|Random\s*\.\s*(?:Default|nextInt|nextLong|nextBytes|nextDouble)\b)'
     severity: "DÜŞÜK"

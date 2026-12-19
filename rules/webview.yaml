@@ -1,6 +1,7 @@
 rules:
   - id: "SEC-008"
     name: "WebView Dosya Erişiminin Açık Olması"
+    category: "WebView Güvenliği"
     target: "code"
     pattern: '\b(?:setAllowFileAccess\s*\(\s*true\s*\)|allowFileAccess\s*=\s*true\b)'
     severity: "ORTA"
@@ -12,6 +13,7 @@ rules:
 
   - id: "SEC-022"
     name: "WebView JavaScript Erişiminin Etkin Olması"
+    category: "WebView Güvenliği"
     target: "code"
     pattern: '\b(?:setJavaScriptEnabled\s*\(\s*true\s*\)|javaScriptEnabled\s*=\s*true\b)'
     severity: "DÜŞÜK"
@@ -23,6 +25,7 @@ rules:
 
   - id: "SEC-023"
     name: "JavaScript Arayüzünün Kullanılması"
+    category: "WebView Güvenliği"
     target: "code"
     pattern: '\baddJavascriptInterface\s*\('
     severity: "ORTA"
@@ -34,6 +37,7 @@ rules:
 
   - id: "SEC-024"
     name: "Dosya URL Adreslerinden Evrensel Erişim"
+    category: "WebView Güvenliği"
     target: "code"
     pattern: '\b(?:setAllowUniversalAccessFromFileURLs\s*\(\s*true\s*\)|allowUniversalAccessFromFileURLs\s*=\s*true\b)'
     severity: "YÜKSEK"

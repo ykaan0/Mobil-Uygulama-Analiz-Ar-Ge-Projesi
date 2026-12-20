@@ -1,6 +1,7 @@
 rules:
   - id: "SEC-005"
     name: "Debug Modunun Açık Olması"
+    category: "Manifest Güvenliği"
     target: "manifest"
     pattern: 'android:debuggable\s*=\s*["'']true["'']'
     severity: "ORTA"
@@ -12,6 +13,7 @@ rules:
 
   - id: "SEC-006"
     name: "Potansiyel Güvensiz Yedekleme"
+    category: "Manifest Güvenliği"
     target: "manifest"
     pattern: 'android:allowBackup\s*=\s*["'']true["'']'
     severity: "ORTA"
@@ -23,6 +25,7 @@ rules:
 
   - id: "SEC-013"
     name: "Potansiyel Korumasız Activity"
+    category: "Manifest Güvenliği"
     target: "manifest"
     pattern: '<activity\b(?![^>]*\bandroid:permission\s*=)[^>]*\bandroid:exported\s*=\s*["'']true["'']'
     severity: "DÜŞÜK"
@@ -34,6 +37,7 @@ rules:
 
   - id: "SEC-014"
     name: "Potansiyel Korumasız Service"
+    category: "Manifest Güvenliği"
     target: "manifest"
     pattern: '<service\b(?![^>]*\bandroid:permission\s*=)[^>]*\bandroid:exported\s*=\s*["'']true["'']'
     severity: "DÜŞÜK"
@@ -45,6 +49,7 @@ rules:
 
   - id: "SEC-015"
     name: "Potansiyel Korumasız Broadcast Receiver"
+    category: "Manifest Güvenliği"
     target: "manifest"
     pattern: '<receiver\b(?![^>]*\bandroid:permission\s*=)[^>]*\bandroid:exported\s*=\s*["'']true["'']'
     severity: "DÜŞÜK"

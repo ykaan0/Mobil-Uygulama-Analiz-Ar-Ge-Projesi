@@ -1,8 +1,9 @@
 rules:
   - id: "SEC-004"
     name: "Potansiyel Güvensiz HTTP Bağlantısı"
+    category: "Ağ Güvenliği"
     target: "all"
-    pattern: '(?i)\bhttp://(?!(?:schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap\.org)(?=[/:\s"''<>]|$))[a-z0-9][a-z0-9.-]*(?::[0-9]+)?'
+    pattern: '(?i)\bhttp://(?!(?:schemas\.android\.com|www\.w3\.org|schemas\.xmlsoap\.org|www\.apache\.org|apache\.org|xml\.org|xmlpull\.org|ns\.adobe\.com|opensource\.org|example\.com|localhost|127\.0\.0\.1)(?=[/:\s"''<>]|$))[a-z0-9][a-z0-9.-]*(?::[0-9]+)?'
     severity: "ORTA"
     score_penalty: 10
     owasp: "MASVS-NETWORK-1"
@@ -12,6 +13,7 @@ rules:
 
   - id: "SEC-016"
     name: "Şifrelenmemiş Ağ Trafiğine İzin Verilmesi"
+    category: "Ağ Güvenliği"
     target: "all"
     pattern: '(?:android:usesCleartextTraffic|cleartextTrafficPermitted)\s*=\s*["'']true["'']'
     severity: "ORTA"
@@ -23,6 +25,7 @@ rules:
 
   - id: "SEC-017"
     name: "Güvensiz HostnameVerifier"
+    category: "Ağ Güvenliği"
     target: "code"
     pattern: '(?s)\b(?:HostnameVerifier\s*\{[^}]*\btrue\s*\}|boolean\s+verify\s*\([^)]*\)\s*\{\s*return\s+true\s*;|hostnameVerifier\s*\(\s*\([^)]*\)\s*->\s*true\s*\))'
     severity: "YÜKSEK"
@@ -34,6 +37,7 @@ rules:
 
   - id: "SEC-018"
     name: "Güvensiz Sertifika Doğrulaması"
+    category: "Ağ Güvenliği"
     target: "code"
     pattern: '(?s)\bcheckServerTrusted\s*\([^)]*\)\s*(?:throws\s+[\w.,\s]+)?\s*\{\s*(?:(?://[^\r\n]*|/\*.*?\*/)\s*)*\}'
     severity: "YÜKSEK"
@@ -45,6 +49,7 @@ rules:
 
   - id: "SEC-019"
     name: "WebView SSL Hatalarının Yok Sayılması"
+    category: "Ağ Güvenliği"
     target: "code"
     pattern: '(?s)\bonReceivedSslError\s*\([^)]*\)\s*\{[^}]*\bhandler\s*\.\s*proceed\s*\('
     severity: "YÜKSEK"

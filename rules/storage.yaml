@@ -1,6 +1,7 @@
 rules:
   - id: "SEC-010"
     name: "Potansiyel Güvensiz SharedPreferences Kullanımı"
+    category: "Veri Depolama"
     target: "code"
     pattern: '\b(?:getSharedPreferences|getDefaultSharedPreferences|getPreferences)\s*\('
     severity: "DÜŞÜK"
@@ -12,6 +13,7 @@ rules:
 
   - id: "SEC-028"
     name: "Herkes Tarafından Okunabilir Dosyalar"
+    category: "Veri Depolama"
     target: "code"
     pattern: '\bMODE_WORLD_READABLE\b'
     severity: "YÜKSEK"
@@ -23,6 +25,7 @@ rules:
 
   - id: "SEC-029"
     name: "Herkes Tarafından Yazılabilir Dosyalar"
+    category: "Veri Depolama"
     target: "code"
     pattern: '\bMODE_WORLD_WRITEABLE\b'
     severity: "YÜKSEK"
@@ -34,6 +37,7 @@ rules:
 
   - id: "SEC-030"
     name: "Potansiyel Güvensiz Harici Depolama"
+    category: "Veri Depolama"
     target: "code"
     pattern: '\bEnvironment\s*\.\s*(?:getExternalStorageDirectory|getExternalStoragePublicDirectory)\s*\('
     severity: "DÜŞÜK"
